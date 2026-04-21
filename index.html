@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Artificial General Intelligence (AGI) – Interactive Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { color: #333; }
+    .question { margin-bottom: 20px; }
+    .options label { display: block; margin-left: 20px; }
+    button { padding: 10px 20px; font-size: 16px; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Artificial General Intelligence (AGI) – Quiz</h1>
+<p>40 multiple-choice questions. Select one answer per question and click <strong>Submit</strong>.</p>
+<form id="quiz">
+
+<script>
+const quizData = [
+  {q:"What is artificial general intelligence (AGI)?", options:["AI for image generation","AI with human-level cognitive abilities","Narrow task-specific AI","Rule-based automation"], a:1},
+  {q:"AGI is currently best described as:", options:["Widely deployed","Theoretical","Fully achieved","Commercially available"], a:1},
+  {q:"Which test is often used as a benchmark for human-like intelligence?", options:["IQ Test","SAT","Turing Test","CAPTCHA"], a:2},
+  {q:"Who proposed the Turing Test?", options:["John McCarthy","Alan Turing","Geoffrey Hinton","Marvin Minsky"], a:1},
+  {q:"Most researchers believe AGI is:", options:["Already here","A few years away","Decades away","Impossible"], a:2},
+  {q:"Generative AI systems are best described as:", options:["Reasoning engines","Conscious systems","Prediction machines","Self-aware agents"], a:2},
+  {q:"Which is a key difference between AI and AGI?", options:["Speed","Hardware","Human-like understanding","Internet access"], a:2},
+  {q:"Which capability involves understanding implied meaning in conversation?", options:["Navigation","Natural language processing","Motor skills","Audio perception"], a:1},
+  {q:"What does SLAM primarily help with?", options:["Language translation","Robot navigation","Image generation","Emotion detection"], a:1},
+  {q:"Which sense remains challenging for AI compared to humans?", options:["Touch","Visual perception","Balance","Taste"], a:1},
+  {q:"What example shows weaknesses in AI visual perception?", options:["Speech recognition","Black tape on stop signs","Chess engines","Image resizing"], a:1},
+  {q:"Audio perception helps humans primarily with:", options:["Emotion writing","Spatial awareness","Color detection","Memory storage"], a:1},
+  {q:"Which task requires fine motor skills?", options:["Voice commands","Braiding hair","Navigation","Speech synthesis"], a:1},
+  {q:"Which OpenAI achievement is mentioned?", options:["Writing novels","Driving cars","Solving a Rubik’s Cube","Passing Turing Test"], a:2},
+  {q:"Creativity at AGI level may include:", options:["Faster typing","Code reuse","Self-improving code","More storage"], a:2},
+  {q:"Why is social and emotional engagement important?", options:["For higher profits","For human trust","For faster processing","For less data"], a:1},
+  {q:"Which current interface is most common for AI access?", options:["Robots","Brain implants","2D screens","AR glasses only"], a:2},
+  {q:"Neuralink implanted a chip in a human brain in:", options:["2019","2021","2023","2024"], a:3},
+  {q:"What is a basic definition of a robot?", options:["A thinking being","A machine performing tasks autonomously","A humanoid","A software system"], a:1},
+  {q:"Approximately how many robots are currently in use globally?", options:["350,000","3.5 million","35 million","350 million"], a:1},
+  {q:"Which country has the highest robot density?", options:["USA","Japan","Germany","South Korea"], a:3},
+  {q:"What is a collaborative robot also called?", options:["Android","Cobot","Humanoid","Hybrid"], a:1},
+  {q:"Which robot type operates on wheels?", options:["Humanoid","Mobile robot","Hybrid robot","Industrial arm"], a:1},
+  {q:"A human with a robotic limb is an example of:", options:["Android","Humanoid","Human-hybrid robot","Cobot"], a:2},
+  {q:"What enables recent AI acceleration?", options:["Magic","Algorithms, computing, and data","Regulation","Manual coding"], a:1},
+  {q:"Embodied cognition emphasizes:", options:["Cloud computing","Learning through physical interaction","Faster GPUs","More data labeling"], a:1},
+  {q:"LLMs primarily give robots what?", options:["Movement","Vision","Natural language skills","Emotion"], a:2},
+  {q:"LBMs help robots with:", options:["Speech","Human-like actions","Long-term memory","Planning"], a:1},
+  {q:"Which computing technology could advance AGI significantly?", options:["5G","Wi-Fi","Quantum computing","Bluetooth"], a:2},
+  {q:"Why are GPUs important for AI?", options:["Low cost","Visual parallel processing","Cooling","Portability"], a:1},
+  {q:"5G was expected to mainly increase:", options:["User interfaces","Data volumes","Robot emotions","Ethics"], a:1},
+  {q:"Self-driving cars help AGI by:", options:["Replacing humans","Collecting real-world data","Reducing costs","Improving aesthetics"], a:1},
+  {q:"Executives should do which of the following now?", options:["Ignore AGI","Invest only later","Stay informed","Ban AI"], a:2},
+  {q:"Why invest in AI early?", options:["To avoid regulation","Cost of inaction is high","It is free","It replaces strategy"], a:1},
+  {q:"Human-in-the-loop systems focus on:", options:["Removing humans","Augmenting humans","Full automation","Outsourcing"], a:1},
+  {q:"A key ethical concern of AI is:", options:["Speed","Bias","Design aesthetics","Battery life"], a:1},
+  {q:"AI success depends heavily on:", options:["Luck","Marketing","High-quality data","User opinions"], a:2},
+  {q:"Adaptive organizational models help because AI is:", options:["Slow","Static","Rapidly advancing","Predictable"], a:2},
+  {q:"Small strategic bets help organizations by:", options:["Eliminating risk","Preserving options","Stopping innovation","Reducing data"], a:1}
+];
+
+const quizForm = document.getElementById('quiz');
+quizData.forEach((item, index) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<p>${index+1}. ${item.q}</p>`;
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  item.options.forEach((opt,i)=>{
+    opts.innerHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+  });
+  div.appendChild(opts);
+  quizForm.appendChild(div);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+<div id="result"></div>
+</form>
+
+<script>
+function submitQuiz(){
+  let score = 0;
+  quizData.forEach((item,i)=>{
+    const sel = document.querySelector(`input[name=q${i}]:checked`);
+    if(sel && parseInt(sel.value) === item.a) score++;
+  });
+  document.getElementById('result').innerText = `Your score: ${score} / 40`;
+}
+</script>
+</body>
+</html>
